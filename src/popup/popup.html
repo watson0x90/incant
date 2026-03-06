@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="popup-header">
+      <img src="../options/icons/header-wizard.png" alt="" class="popup-wizard">
+      <h1>Incant</h1>
+    </div>
+    <div class="popup-row">
+      <span id="status-label">Enabled</span>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-enabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="popup-count" id="active-count">0 active incantations</div>
+    <button class="popup-btn" id="btn-open-spellbook">Open Spellbook</button>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

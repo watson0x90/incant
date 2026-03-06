@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incant - The Spellbook</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <img src="icons/header-wizard.png" alt="" class="header-hero">
+      <div class="header-title">
+        <h1>Incant</h1>
+        <span class="header-subtitle">The Spellbook</span>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="incantations">
+        <img src="icons/tab-incantations.png" alt="" class="tab-icon"> Incantations
+      </button>
+      <button class="tab-btn" data-tab="categories">
+        <img src="icons/tab-categories.png" alt="" class="tab-icon"> Categories
+      </button>
+      <button class="tab-btn" data-tab="grimoire">
+        <img src="icons/tab-grimoire.png" alt="" class="tab-icon"> Grimoire Lock
+      </button>
+      <button class="tab-btn" data-tab="privacy">
+        <img src="icons/tab-privacy.png" alt="" class="tab-icon"> Audit &amp; Privacy
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <img src="icons/tab-settings.png" alt="" class="tab-icon"> Settings
+      </button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <main class="tab-content">
+
+      <!-- Incantations Tab -->
+      <section class="tab-panel active" id="panel-incantations">
+        <!-- List View -->
+        <div id="inc-list-view">
+          <div class="panel-header">
+            <h2>Your Incantations</h2>
+            <button class="btn btn-primary" id="btn-new-incantation">
+              + New Incantation
+            </button>
+          </div>
+          <div class="search-bar">
+            <input type="text" id="search-input" class="input" placeholder="Search shortcuts, content, or categories...">
+            <div class="custom-select" id="sort-by" data-value="newest">
+              <button class="custom-select-trigger" type="button">
+                <span class="custom-select-label">Newest First</span>
+                <svg class="custom-select-arrow" width="12" height="12" viewBox="0 0 12 12"><path fill="currentColor" d="M6 8L1 3h10z"/></svg>
+              </button>
+              <ul class="custom-select-dropdown">
+                <li data-value="newest" class="selected">Newest First</li>
+                <li data-value="shortcut">Shortcut A-Z</li>
+                <li data-value="category">Category A-Z</li>
+              </ul>
+            </div>
+            <div class="custom-select" id="filter-category" data-value="">
+              <button class="custom-select-trigger" type="button">
+                <span class="custom-select-label">All Categories</span>
+                <svg class="custom-select-arrow" width="12" height="12" viewBox="0 0 12 12"><path fill="currentColor" d="M6 8L1 3h10z"/></svg>
+              </button>
+              <ul class="custom-select-dropdown">
+                <li data-value="" class="selected">All Categories</li>
+              </ul>
+            </div>
+            <div class="custom-select" id="filter-status" data-value="">
+              <button class="custom-select-trigger" type="button">
+                <span class="custom-select-label">All Statuses</span>
+                <svg class="custom-select-arrow" width="12" height="12" viewBox="0 0 12 12"><path fill="currentColor" d="M6 8L1 3h10z"/></svg>
+              </button>
+              <ul class="custom-select-dropdown">
+                <li data-value="" class="selected">All Statuses</li>
+                <li data-value="active">Active Only</li>
+                <li data-value="draft">Drafts Only</li>
+              </ul>
+            </div>
+          </div>
+          <div id="incantation-list" class="card-list">
+            <p class="empty-state">No incantations yet. Create your first one!</p>
+          </div>
+        </div>
+
+        <!-- Edit View -->
+        <div id="inc-edit-view" class="hidden">
+          <button class="btn btn-secondary btn-back" id="btn-back-to-list">
+            &larr; Back to Incantations
+          </button>
+          <h2 id="edit-view-title" class="edit-view-title">New Incantation</h2>
+          <form id="incantation-form" class="edit-form">
+            <div class="form-group">
+              <label for="form-shortcut">Shortcut</label>
+              <input type="text" id="form-shortcut" class="input" placeholder="greeting" required>
+              <span class="form-hint" id="shortcut-hint">Letters, numbers, and hyphens only. No spaces or slashes.</span>
+            </div>
+            <div class="form-group">
+              <label>Content</label>
+              <div class="rte-wrapper">
+                <div class="rte-toolbar">
+                  <button type="button" class="rte-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+                  <button type="button" class="rte-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+                  <button type="button" class="rte-btn" data-cmd="insertUnorderedList" title="Bullet List">&#8226;</button>
+                  <button type="button" class="rte-btn" data-cmd="createLink" title="Insert Link">&#128279;</button>
+                </div>
+                <div class="rte-editor input" id="form-content" contenteditable="true" data-placeholder="The expanded text..."></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <div class="custom-select" id="form-category" data-value="">
+                <button class="custom-select-trigger" type="button">
+                  <span class="custom-select-label">General</span>
+                  <svg class="custom-select-arrow" width="12" height="12" viewBox="0 0 12 12"><path fill="currentColor" d="M6 8L1 3h10z"/></svg>
+                </button>
+                <ul class="custom-select-dropdown">
+                  <li data-value="General" class="selected">General</li>
+                </ul>
+              </div>
+            </div>
+            <input type="hidden" id="form-id">
+            <div class="form-actions edit-form-actions">
+              <button type="button" class="btn btn-secondary" id="btn-save-draft">Save as Draft</button>
+              <button type="submit" class="btn btn-primary" id="btn-save-active">Save &amp; Activate</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Categories Tab -->
+      <section class="tab-panel" id="panel-categories">
+        <div class="panel-header">
+          <h2>Categories</h2>
+          <button class="btn btn-primary" id="btn-new-category">
+            + New Category
+          </button>
+        </div>
+        <div id="category-list" class="card-list"></div>
+      </section>
+
+      <!-- Grimoire Lock Tab -->
+      <section class="tab-panel" id="panel-grimoire">
+        <div class="panel-header">
+          <h2>Grimoire Lock</h2>
+        </div>
+        <p class="panel-description">Import and export your incantations. Use encrypted export to protect your data with a passphrase.</p>
+        <div class="grimoire-actions">
+          <div class="card">
+            <h3>Export</h3>
+            <p>Download your incantations as a file.</p>
+            <div class="btn-group">
+              <button class="btn btn-secondary" id="btn-export-plain">Plain JSON</button>
+              <button class="btn btn-primary" id="btn-export-encrypted">Encrypted Export</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Import</h3>
+            <p>Load incantations from a file. Encrypted files will prompt for a passphrase.</p>
+            <input type="file" id="import-file" accept=".json" class="hidden">
+            <button class="btn btn-secondary" id="btn-import">Choose File...</button>
+          </div>
+        </div>
+        <div id="conflict-panel" class="card hidden">
+          <h3>Resolve Conflicts</h3>
+          <p>These shortcuts already exist. Choose which version to keep:</p>
+          <div class="btn-group" style="margin-bottom: 12px;">
+            <button class="btn btn-sm" id="btn-keep-all-mine">Keep All Mine</button>
+            <button class="btn btn-sm" id="btn-use-all-imported">Use All Imported</button>
+          </div>
+          <div id="conflict-list"></div>
+          <button class="btn btn-primary" id="btn-resolve-conflicts" style="margin-top: 12px;">Apply Resolutions</button>
+        </div>
+      </section>
+
+      <!-- Audit & Privacy Tab -->
+      <section class="tab-panel" id="panel-privacy">
+        <div class="panel-header">
+          <h2>Audit &amp; Privacy</h2>
+        </div>
+        <p class="panel-description">Incant is 100% local. Your data never leaves your browser. Here is exactly what permissions we use and why:</p>
+        <div class="privacy-list">
+          <div class="card">
+            <h3>storage</h3>
+            <p>Stores your incantations, categories, and settings locally in your browser using <code>chrome.storage.local</code>. This data is never synced to any cloud service.</p>
+          </div>
+          <div class="card">
+            <h3>host_permissions: &lt;all_urls&gt;</h3>
+            <p>Allows the content script to run on any webpage so it can detect text fields and expand your shortcuts. Without this, Incant would only work on specific sites.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 16px;">
+          <h3>Data Flow</h3>
+          <p>Your data goes from <strong>your keyboard</strong> &rarr; <strong>chrome.storage.local</strong> &rarr; <strong>your text fields</strong>. That's it. No servers, no analytics, no telemetry.</p>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="tab-panel" id="panel-settings">
+        <div class="panel-header">
+          <h2>Settings</h2>
+        </div>
+        <div class="card">
+          <div class="setting-row">
+            <div>
+              <h3>Enable Incant</h3>
+              <p>Toggle shortcut expansion on/off globally.</p>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="setting-enabled" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Trigger Mode</h3>
+          <p>Choose how your shortcuts are triggered.</p>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="trigger-mode" id="mode-prefix" value="prefix" checked>
+              <span class="radio-text">
+                <strong>Prefix</strong>
+                <span class="radio-desc">Start with <code>/</code> and press a trigger key to expand.</span>
+                <span class="radio-example">Example: Type <code>/greeting</code> then press <strong>Space</strong><br><span class="radio-result">&rarr; expands to your saved greeting</span></span>
+                <span class="trigger-keys-inline" id="trigger-keys-inline">
+                  <span class="trigger-keys-label">Trigger with:</span>
+                  <span class="checkbox-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="trigger-space" checked> Space
+                    </label>
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="trigger-enter" checked> Enter
+                    </label>
+                  </span>
+                </span>
+              </span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="trigger-mode" id="mode-suffix" value="suffix">
+              <span class="radio-text">
+                <strong>Suffix</strong>
+                <span class="radio-desc">End with <code>/</code> to expand instantly.</span>
+                <span class="radio-example">Example: Type <code>grt/</code><br><span class="radio-result">&rarr; expands to your saved greeting</span></span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Cast Your Incantation</h3>
+          <p>Try your shortcuts here to see them expand in real time.</p>
+          <div class="test-fields">
+            <div class="test-field-group">
+              <label for="test-plain">Plain text</label>
+              <textarea id="test-plain" class="input" rows="3" placeholder="Type a shortcut and trigger it..."></textarea>
+            </div>
+            <div class="test-field-group">
+              <label>Rich text</label>
+              <div id="test-rich" class="input rte-test" contenteditable="true" data-placeholder="Type a shortcut and trigger it..."></div>
+            </div>
+          </div>
+        </div>
+        <div class="card about-card">
+          <h3>About Incant</h3>
+          <p class="about-version" id="about-version">v0.1.0</p>
+          <p>A privacy-first text expander for customer service and auditors. 100% local, no cloud.</p>
+          <div class="about-links">
+            <a href="https://github.com/watson0x90/incant" target="_blank" rel="noopener">GitHub</a>
+            <span class="about-sep">&middot;</span>
+            <a href="https://github.com/watson0x90/incant/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
+            <span class="about-sep">&middot;</span>
+            <a href="https://github.com/watson0x90/incant/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+            <span class="about-sep">&middot;</span>
+            <a href="https://github.com/watson0x90/incant/issues" target="_blank" rel="noopener">Report an Issue</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Passphrase Modal -->
+  <div class="modal-overlay hidden" id="passphrase-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="passphrase-title">Enter Passphrase</h2>
+        <button class="btn-close" id="passphrase-close">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="passphrase-input">Passphrase</label>
+        <input type="password" id="passphrase-input" class="input" placeholder="Enter your passphrase...">
+      </div>
+      <div class="form-group hidden" id="passphrase-confirm-group">
+        <label for="passphrase-confirm">Confirm Passphrase</label>
+        <input type="password" id="passphrase-confirm" class="input" placeholder="Confirm passphrase...">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="passphrase-cancel">Cancel</button>
+        <button class="btn btn-primary" id="passphrase-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay hidden" id="confirm-overlay">
+    <div class="modal" style="width: 400px;">
+      <div class="modal-header">
+        <h2 id="confirm-title">Confirm</h2>
+        <button class="btn-close" id="confirm-close">&times;</button>
+      </div>
+      <p id="confirm-message" style="color: var(--text-secondary); margin-bottom: 20px;"></p>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast toast-hidden" id="toast"></div>
+
+  <script type="module" src="options.js"></script>
+  <!-- Load expander on the options page so "Cast Your Incantation" test fields work.
+       Content scripts don't run on chrome-extension:// pages, so we source it directly. -->
+  <script src="../content/expander.js"></script>
+</body>
+</html>
