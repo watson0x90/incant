@@ -87,4 +87,4 @@ See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 ## License
 
-*(License TBD)*
+This project is licensed under the [MIT License](LICENSE).
